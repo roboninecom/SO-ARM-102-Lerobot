@@ -7,9 +7,8 @@ motor layout, adds STS3235 support, and automatically reverses the follower grip
 Use either an **SO-101 or SO-ARM 102 leader**. Both use STS3215 motors and LeRobot's
 standard `so101_leader` configuration, or `bi_so_leader` for two leaders.
 
-Supports both **Feetech SDK** and **Rustypot**, automatically selecting the
-backend used by your LeRobot installation. Custom firmware support is planned
-for a future release.
+The plugin automatically uses **Rustypot** with LeRobot 0.7.x and the
+**Feetech SDK** with LeRobot 0.6.1. Both use the same calibration files.
 
 [Robot hardware and assembly](https://github.com/roboninecom/SO-ARM-102) ·
 [SO-ARM 102 product page](https://robonine.com/shop/so-arm102-robotic-arm-kit/)
@@ -24,13 +23,12 @@ environment. For example, on macOS or Linux:
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install 'lerobot[feetech,core_scripts]==0.6.1'
-python -m pip install 'lerobot_robot_so_arm102[feetech]==0.1.0a3'
+python -m pip install 'lerobot[feetech,core_scripts]>=0.7,<0.8'
+python -m pip install 'lerobot_robot_so_arm102[feetech]==0.1.0a4'
 ```
 
-If LeRobot 0.6.1 and its workflow dependencies are already installed, run only the
-plugin installation command. Activate the same environment in each new terminal.
-The exact plugin version selects the published alpha release.
+If you already have LeRobot 0.6.1 or 0.7.x with the required extras, run only
+the plugin installation command. Activate the same environment in each new terminal.
 
 ## Connect and set up
 
