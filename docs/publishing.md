@@ -17,7 +17,7 @@ The package version comes from `project.version` in
 Set the local variable to the version you intend to test, for example:
 
 ```bash
-export SO102_VERSION=0.1.0a3
+export SO102_VERSION=0.1.0a4
 ```
 
 This variable does not change the package version or select what GitHub publishes.
@@ -34,7 +34,7 @@ uploaded; inspect the registry before retrying a partial upload.
 
 ## 1. Prepare and publish to staging (TestPyPI)
 
-1. Update `project.version` to the new version, such as `0.1.0a3`. Update the README
+1. Update `project.version` to the new version, such as `0.1.0a4`. Update the README
    installation examples and release notes, then merge the intended changes into
    `main`. Uploaded files cannot be overwritten; changed uploads need a new version.
 2. Open **Actions > Build and publish package > Run workflow**, select `main`,
@@ -55,7 +55,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 
 python -m pip install --index-url https://pypi.org/simple/ \
-  'lerobot[feetech,core_scripts]==0.6.1'
+  'lerobot[feetech,core_scripts]>=0.7,<0.8'
 python -m pip install --index-url https://test.pypi.org/simple/ \
   --no-deps --no-cache-dir "lerobot_robot_so_arm102==$SO102_VERSION"
 
@@ -78,7 +78,7 @@ leave this environment with `deactivate`.
 1. Use the same package version and commit that passed staging. TestPyPI and PyPI
    have separate release histories, so the version can be the same on both.
 2. Create a GitHub Release with a tag exactly matching `v<project.version>`
-   (for example, `v0.1.0a3`), targeting the tested commit. Include the changes and
+   (for example, `v0.1.0a4`), targeting the tested commit. Include the changes and
    validation results in the release notes. Mark alpha versions as prereleases.
 3. Review the draft, then click **Publish release**. A published prerelease also
    uploads to production PyPI; a draft release or a Git tag alone does not.
@@ -100,7 +100,7 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 
 python -m pip install --index-url https://pypi.org/simple/ --no-cache-dir \
-  'lerobot[feetech,core_scripts]==0.6.1' \
+  'lerobot[feetech,core_scripts]>=0.7,<0.8' \
   "lerobot_robot_so_arm102[feetech]==$SO102_VERSION"
 
 python -m pip check
